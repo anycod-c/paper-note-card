@@ -114,5 +114,9 @@ python scripts/check_output.py /input/case.json output/
 
 - 版本:paper-note-card v1(2026-11)
 - 组成:SKILL.md、scripts/×5、references/×3、templates/×1、examples/×4、docs/×1
-- 依赖:Python 标准库;PDF 引擎四选一自动回退
+- **来源与安装方式**:全部脚本与文档随本提交一并交付、自研原创;无独立安装步骤——
+  将整个 Skill 目录置于运行环境(评测环境为 `/skills/weekly-skill`)即用;
+  仅需 Python 3.8+ 标准库,PDF 抽取引擎四选一自动回退(PyMuPDF/pdftotext/pypdf/pdfminer),
+  无第三方必装依赖,无网络要求
+- 使用条件:文本层 PDF 学术论文;扫描件/加密/超长文等异常按 edge-cases.md 处置
 - 示例基于公开论文自备 fixture,**非平台正式案例结果**
