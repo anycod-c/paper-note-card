@@ -1,0 +1,38 @@
+{
+  "_comment": "论文笔记卡模板。阅读者复制此结构到 work/card.json 后逐字段填写;每条内容字段都是 {value, anchor} 或其数组;anchor 规范见 references/anchor-spec.md;字段含义见 references/field-dictionary.md。占位值一律用 not_reported,不得编造。changes 记录对笔记的重大修订(含修订原因),无则空数组。",
+  "paper_title": "",
+  "paper_title_zh": "",
+  "authors": [],
+  "venue_year": "not_reported",
+  "summary": "",
+  "status": "partial",
+  "status_reason": "",
+  "research_questions": [
+    {"value": "", "anchor": {"page": 0, "section": "", "quote": ""}}
+  ],
+  "data": [
+    {"value": "", "anchor": {"page": 0, "section": "", "quote": ""}}
+  ],
+  "methods": [
+    {"value": "", "anchor": {"page": 0, "section": "", "quote": ""}}
+  ],
+  "preconditions": [
+    {"value": "", "anchor": {"page": 0, "section": "", "quote": ""}}
+  ],
+  "findings": [
+    {"value": "", "anchor": {"page": 0, "section": "", "quote": ""}}
+  ],
+  "conclusions": [
+    {"value": "", "anchor": {"page": 0, "section": "", "quote": ""}}
+  ],
+  "limitations": [
+    {"value": "", "anchor": {"page": 0, "section": "", "quote": ""}}
+  ],
+  "uncertainties": [
+    {"category": "not_reported", "note": "", "anchor": {"page": 0, "section": "", "quote": ""}}
+  ],
+  "changes": [],
+  "evidence": [
+    {"page": 0, "section": "", "quote": "", "locator": ""}
+  ]
+}

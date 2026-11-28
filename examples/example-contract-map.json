@@ -1,0 +1,5 @@
+{
+  "_comment": "示例 contract_map.json:把 output_contract 字段映射到卡片字段或常量。summary 取卡片 summary 字段(笔记总览),evidence 取锚点数组。示例文件,标注为示例;运行时以实际 output_contract 为准。",
+  "summary": "summary",
+  "evidence": "evidence"
+}

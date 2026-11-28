@@ -1,0 +1,316 @@
+{
+ "case_id": "FIXTURE-A-1706.03762",
+ "summary": "本文提出 Transformer:完全基于注意力机制的序列转导架构,以多头自注意力取代循环/卷积层。在 WMT 2014 英语-德语(450万句对)上取得 28.4 BLEU,超过此前最佳(含集成)2.0 以上;英语-法语上 big 模型 §6.1 正文报告 41.0(摘要与 Table 2 为 41.8,内部不一致,见 uncertainties),训练成本不足此前 SOTA 的 1/4。关键条件:Adam(β1=0.9, β2=0.98)warmup 调度、8×P100 训练 3.5 天、EN-FR 用 dropout 0.1。泛化到英语成分句法分析仍有效。作者未设独立局限章节。",
+ "evidence": [
+  {
+   "page": 1,
+   "section": "Abstract",
+   "quote": "based solely on attention mechanisms, dispensing with recurrence and convolutions",
+   "locator": "p1 摘要 第3句"
+  },
+  {
+   "page": 8,
+   "section": "6.1",
+   "quote": "establishing a new state-of-the-art BLEU score of 28.4",
+   "locator": "p8 §6.1 第1段"
+  },
+  {
+   "page": 8,
+   "section": "6.1",
+   "quote": "achieves a BLEU score of 41.0",
+   "locator": "p8 §6.1 第2段"
+  },
+  {
+   "page": 7,
+   "section": "5.1",
+   "quote": "consisting of about 4.5 million sentence pairs",
+   "locator": "p7 §5.1 第1句"
+  },
+  {
+   "page": 7,
+   "section": "5.3",
+   "quote": "We used the Adam optimizer [20] with",
+   "locator": "p7 §5.3 第1句"
+  },
+  {
+   "page": 10,
+   "section": "Conclusion",
+   "quote": "On both WMT 2014 English-to-German and WMT 2014",
+   "locator": "p10 结论 第2段"
+  }
+ ],
+ "status": "success",
+ "status_reason": "",
+ "uncertainties": [
+  {
+   "category": "conflict",
+   "note": "EN-FR BLEU 数值内部不一致:摘要(p1)与 Table 2 为 41.8,§6.1 正文(p8)写 41.0;引用时须注明取值位置,本卡数值均标明出处",
+   "anchor": {
+    "page": 8,
+    "section": "6.1",
+    "quote": "achieves a BLEU score of 41.0"
+   }
+  },
+  {
+   "category": "not_reported",
+   "note": "作者未设独立的局限性(Limitations)章节;结论仅提及未来计划(扩展到其他模态)",
+   "anchor": {
+    "page": 10,
+    "section": "Conclusion",
+    "quote": "plan to extend the Transformer to problems involving"
+   }
+  },
+  {
+   "category": "not_reported",
+   "note": "随机种子与重复实验次数未在抽取文本中报告;结果显著性检验未提及",
+   "anchor": {
+    "page": 0,
+    "section": "",
+    "quote": ""
+   }
+  },
+  {
+   "category": "extraction_limit",
+   "note": "Table 1/Table 2 的部分数值列在纯文本抽取中错位,本卡仅引用正文陈述与可定位数值;图表内数值未逐一核验",
+   "anchor": {
+    "page": 8,
+    "section": "6.1",
+    "quote": "listed in the bottom line of Table 3"
+   }
+  }
+ ],
+ "changes": [],
+ "paper_card": {
+  "paper_title": "Attention Is All You Need",
+  "paper_title_zh": "注意力就是你所需要的一切",
+  "authors": [
+   "Ashish Vaswani",
+   "Noam Shazeer",
+   "Niki Parmar",
+   "Jakob Uszkoreit",
+   "Llion Jones",
+   "Aidan N. Gomez",
+   "Łukasz Kaiser",
+   "Illia Polosukhin"
+  ],
+  "venue_year": "arXiv:1706.03762v7 [cs.CL],2023-08-02 版",
+  "summary": "本文提出 Transformer:完全基于注意力机制的序列转导架构,以多头自注意力取代循环/卷积层。在 WMT 2014 英语-德语(450万句对)上取得 28.4 BLEU,超过此前最佳(含集成)2.0 以上;英语-法语上 big 模型 §6.1 正文报告 41.0(摘要与 Table 2 为 41.8,内部不一致,见 uncertainties),训练成本不足此前 SOTA 的 1/4。关键条件:Adam(β1=0.9, β2=0.98)warmup 调度、8×P100 训练 3.5 天、EN-FR 用 dropout 0.1。泛化到英语成分句法分析仍有效。作者未设独立局限章节。",
+  "status": "success",
+  "status_reason": "",
+  "research_questions": [
+   {
+    "value": "能否仅用注意力机制(完全去除循环与卷积)构建序列转导模型,并在翻译质量与训练效率上优于 RNN/CNN 基线",
+    "anchor": {
+     "page": 1,
+     "section": "Abstract",
+     "quote": "based solely on attention mechanisms, dispensing with recurrence and convolutions"
+    }
+   }
+  ],
+  "data": [
+   {
+    "value": "WMT 2014 英语-德语:约 450 万句对;BPE 共享词表约 37000 tokens",
+    "anchor": {
+     "page": 7,
+     "section": "5.1",
+     "quote": "consisting of about 4.5 million sentence pairs"
+    }
+   },
+   {
+    "value": "WMT 2014 英语-法语:3600 万句;32000 word-piece 词表",
+    "anchor": {
+     "page": 7,
+     "section": "5.1",
+     "quote": "consisting of 36M sentences and split tokens into a 32000 word-piece"
+    }
+   }
+  ],
+  "methods": [
+   {
+    "value": "架构:仅注意力的 encoder-decoder(Transformer),以多头自注意力替换 encoder-decoder 中常见的循环层",
+    "anchor": {
+     "page": 10,
+     "section": "Conclusion",
+     "quote": "replacing the recurrent layers most commonly used in encoder-decoder architectures with"
+    }
+   },
+   {
+    "value": "优化器:Adam,β1=0.9、β2=0.98、ε=1e-9;学习率先 warmup 线性升温,之后按步数平方根倒数衰减",
+    "anchor": {
+     "page": 7,
+     "section": "5.3",
+     "quote": "We used the Adam optimizer [20] with"
+    }
+   },
+   {
+    "value": "训练批次按近似序列长度组织;每个 batch 约含 25000 源 tokens 与 25000 目标 tokens",
+    "anchor": {
+     "page": 7,
+     "section": "5.1",
+     "quote": "approximately 25000 source tokens and 25000"
+    }
+   },
+   {
+    "value": "硬件与时长:8 块 P100 GPU 训练 3.5 天(EN-DE big 模型)",
+    "anchor": {
+     "page": 8,
+     "section": "6.1",
+     "quote": "Training took 3.5 days on 8 P100 GPUs"
+    }
+   }
+  ],
+  "preconditions": [
+   {
+    "value": "EN-FR big 模型使用 dropout 0.1(而非 EN-DE big 的 0.3),结果依赖该设置差异",
+    "anchor": {
+     "page": 8,
+     "section": "6.1",
+     "quote": "used dropout rate Pdrop = 0.1, instead of 0.3"
+    }
+   },
+   {
+    "value": "28.4/41.x BLEU 结论对应 big 配置(见 Table 3 底行);base 模型结果更低",
+    "anchor": {
+     "page": 8,
+     "section": "6.1",
+     "quote": "The configuration of this model is"
+    }
+   }
+  ],
+  "findings": [
+   {
+    "value": "EN-DE:28.4 BLEU,超过此前最佳结果(含集成模型)2.0 BLEU 以上,确立新 SOTA",
+    "anchor": {
+     "page": 8,
+     "section": "6.1",
+     "quote": "outperforms the best previously reported models (including ensembles) by more than 2.0"
+    }
+   },
+   {
+    "value": "EN-FR:§6.1 正文报告 big 模型 BLEU 41.0,训练成本不足此前 SOTA 的 1/4",
+    "anchor": {
+     "page": 8,
+     "section": "6.1",
+     "quote": "achieves a BLEU score of 41.0"
+    }
+   },
+   {
+    "value": "摘要报告 EN-FR 单模型新 SOTA BLEU 41.8(与 §6.1 正文 41.0 不一致,见 uncertainties)",
+    "anchor": {
+     "page": 1,
+     "section": "Abstract",
+     "quote": "establishes a new single-model state-of-the-art BLEU score of 41.8 after"
+    }
+   },
+   {
+    "value": "泛化:英语成分句法分析(大量与受限训练数据)均成功,证明迁移能力",
+    "anchor": {
+     "page": 1,
+     "section": "Abstract",
+     "quote": "by applying it successfully to English constituency parsing"
+    }
+   }
+  ],
+  "conclusions": [
+   {
+    "value": "Transformer 是第一个完全基于注意力的序列转导模型;两个 WMT 2014 翻译任务均取得新 SOTA",
+    "anchor": {
+     "page": 10,
+     "section": "Conclusion",
+     "quote": "On both WMT 2014 English-to-German and WMT 2014"
+    }
+   },
+   {
+    "value": "对翻译任务,Transformer 比基于循环/卷积层的架构可显著更快训练",
+    "anchor": {
+     "page": 10,
+     "section": "Conclusion",
+     "quote": "can be trained significantly faster than architectures based"
+    }
+   }
+  ],
+  "limitations": [],
+  "uncertainties": [
+   {
+    "category": "conflict",
+    "note": "EN-FR BLEU 数值内部不一致:摘要(p1)与 Table 2 为 41.8,§6.1 正文(p8)写 41.0;引用时须注明取值位置,本卡数值均标明出处",
+    "anchor": {
+     "page": 8,
+     "section": "6.1",
+     "quote": "achieves a BLEU score of 41.0"
+    }
+   },
+   {
+    "category": "not_reported",
+    "note": "作者未设独立的局限性(Limitations)章节;结论仅提及未来计划(扩展到其他模态)",
+    "anchor": {
+     "page": 10,
+     "section": "Conclusion",
+     "quote": "plan to extend the Transformer to problems involving"
+    }
+   },
+   {
+    "category": "not_reported",
+    "note": "随机种子与重复实验次数未在抽取文本中报告;结果显著性检验未提及",
+    "anchor": {
+     "page": 0,
+     "section": "",
+     "quote": ""
+    }
+   },
+   {
+    "category": "extraction_limit",
+    "note": "Table 1/Table 2 的部分数值列在纯文本抽取中错位,本卡仅引用正文陈述与可定位数值;图表内数值未逐一核验",
+    "anchor": {
+     "page": 8,
+     "section": "6.1",
+     "quote": "listed in the bottom line of Table 3"
+    }
+   }
+  ],
+  "evidence": [
+   {
+    "page": 1,
+    "section": "Abstract",
+    "quote": "based solely on attention mechanisms, dispensing with recurrence and convolutions",
+    "locator": "p1 摘要 第3句"
+   },
+   {
+    "page": 8,
+    "section": "6.1",
+    "quote": "establishing a new state-of-the-art BLEU score of 28.4",
+    "locator": "p8 §6.1 第1段"
+   },
+   {
+    "page": 8,
+    "section": "6.1",
+    "quote": "achieves a BLEU score of 41.0",
+    "locator": "p8 §6.1 第2段"
+   },
+   {
+    "page": 7,
+    "section": "5.1",
+    "quote": "consisting of about 4.5 million sentence pairs",
+    "locator": "p7 §5.1 第1句"
+   },
+   {
+    "page": 7,
+    "section": "5.3",
+    "quote": "We used the Adam optimizer [20] with",
+    "locator": "p7 §5.3 第1句"
+   },
+   {
+    "page": 10,
+    "section": "Conclusion",
+    "quote": "On both WMT 2014 English-to-German and WMT 2014",
+    "locator": "p10 结论 第2段"
+   }
+  ]
+ },
+ "notes_files": [
+  "paper-card.md"
+ ],
+ "generated_at": "2026-11-28T14:02:13.846301+00:00",
+ "method": "paper-note-card v1 (章节对齐 + 字段化卡片 + 锚点回链校验)",
+ "_comment": "示例:最小调用示例 result.json,基于自备公开论文 fixture(arXiv:1706.03762,Transformer),非平台正式案例结果;generated_at 为示例生成时间。"
+}

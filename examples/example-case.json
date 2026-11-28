@@ -1,0 +1,8 @@
+{
+  "_comment": "示例 case.json(最小调用示例的输入)。仅示意结构,非平台正式案例。运行时 output_contract 字段以平台实际为准,本示例演示常见形态。",
+  "case_id": "EXAMPLE-PAPER-001",
+  "output_contract": {
+    "summary": {"type": "string"},
+    "evidence": {"type": "array"}
+  }
+}
